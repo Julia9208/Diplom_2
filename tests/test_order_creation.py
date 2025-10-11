@@ -1,5 +1,6 @@
 import pytest
 import allure
+from api_client.api_client import StellarBurgersAPI
 from helpers.data import ORDER_TEST_DATA
 
 
@@ -22,7 +23,8 @@ class TestCreateOrder:
             assert "number" in response_data["order"], "Должен вернуться номер заказа"
 
     @allure.title("Создание заказа без авторизации")
-    def test_create_order_without_auth(self, api_client):
+    def test_create_order_without_auth(self):
+        api_client = StellarBurgersAPI()
         with allure.step("Создаем заказ без авторизации"):
             ingredients = ORDER_TEST_DATA["valid_ingredients"]
             response = api_client.create_order(ingredients, auth=False)

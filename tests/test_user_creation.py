@@ -1,5 +1,6 @@
 import pytest
 import allure
+from api_client.api_client import StellarBurgersAPI
 from helpers.data import USER_TEST_DATA
 
 
@@ -23,6 +24,7 @@ class TestUserCreation:
     @allure.title("Создание пользователя с существующим email")
     def test_create_duplicate_user(self, create_and_delete_user):
         api_client, email, password, name = create_and_delete_user
+        response = api_client.register_user(email, password, name)
         
         with allure.step("Пытаемся создать дубликат пользователя"):
             response = api_client.register_user(email, "different_password", "different_name")
@@ -35,7 +37,8 @@ class TestUserCreation:
 
     @pytest.mark.parametrize("field_name", ["missing_email", "missing_password", "missing_name"])
     @allure.title("Создание пользователя без обязательного поля: {field_name}")
-    def test_create_user_missing_fields(self, api_client, field_name):
+    def test_create_user_missing_fields(self, field_name):
+        api_client = StellarBurgersAPI()
         with allure.step(f"Отправляем запрос без поля {field_name}"):
             payload = USER_TEST_DATA[field_name]
             # Исправленная передача параметров

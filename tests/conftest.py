@@ -6,12 +6,6 @@ from helpers.data import USER_TEST_DATA
 
 
 @pytest.fixture
-def api_client():
-    """Фикстура для создания API клиента"""
-    return StellarBurgersAPI()
-
-
-@pytest.fixture
 def user_data():
     """Фикстура с тестовыми данными пользователя"""
     return {
@@ -30,8 +24,6 @@ def create_and_delete_user():
         email = generate_unique_email()
         password = "password123"
         name = "Test User"
-        
-        response = api_client.register_user(email, password, name)
         
     yield api_client, email, password, name
     

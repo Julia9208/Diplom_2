@@ -1,5 +1,6 @@
 import pytest
 import allure
+from api_client.api_client import StellarBurgersAPI
 from helpers.data import USER_TEST_DATA
 
 
@@ -8,6 +9,7 @@ class TestUserLogin:
     @allure.title("Успешный логин пользователя")
     def test_login_user_success(self, create_and_delete_user):
         api_client, email, password, name = create_and_delete_user
+        response = api_client.register_user(email, password, name)
         
         with allure.step("Выполняем логин"):
             response = api_client.login_user(email, password)
@@ -24,6 +26,7 @@ class TestUserLogin:
     @allure.title("Логин с неправильным паролем")
     def test_login_wrong_password(self, create_and_delete_user):
         api_client, email, password, name = create_and_delete_user
+        response = api_client.register_user(email, password, name)
         
         with allure.step("Пытаемся логиниться с неправильным паролем"):
             response = api_client.login_user(email, "wrong_password")
@@ -35,7 +38,8 @@ class TestUserLogin:
             assert "incorrect" in response_data["message"], "Должно быть сообщение о неверных данных"
 
     @allure.title("Логин несуществующего пользователя")
-    def test_login_nonexistent_user(self, api_client):
+    def test_login_nonexistent_user(self):
+        api_client = StellarBurgersAPI()
         with allure.step("Пытаемся логиниться несуществующим пользователем"):
             test_data = USER_TEST_DATA["invalid_login"]
             response = api_client.login_user(test_data["email"], test_data["password"])
